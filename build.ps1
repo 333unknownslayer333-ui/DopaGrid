@@ -11,7 +11,7 @@ try {
  Expand-Archive "build\sdk-$version.zip" $sdk -Force
  $lib="$sdk\lib\net462\Microsoft.Web.WebView2"
  $resources=@("/resource:$lib.Core.dll,Core","/resource:$lib.WinForms.dll,Forms","/resource:$sdk\build\native\x64\WebView2Loader.dll,Loader","/resource:$sdk\LICENSE.txt,License","/resource:third-party\LiquidGlass-LICENSE.txt,GlassLicense")
- & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /win32icon:src/app.ico /out:dist/DopaGrid-Chaos.exe /r:System.Web.dll "/r:$lib.Core.dll" "/r:$lib.WinForms.dll" @resources src\chaos.cs src\hotkeys.cs src\overlay.cs src\party.cs
+ & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /win32icon:src/app.ico /out:dist/DopaGrid-Chaos.exe /r:System.Web.dll "/r:$lib.Core.dll" "/r:$lib.WinForms.dll" @resources src\chaos.cs src\hotkeys.cs src\overlay.cs src\party.cs
  if ($LASTEXITCODE) {throw 'Build failed'}
  Get-FileHash dist/DopaGrid-Chaos.exe
 } finally {Pop-Location}
